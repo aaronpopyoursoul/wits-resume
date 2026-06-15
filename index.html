@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="許銘洋 (Aaron Yang) — 專案經理 PM / 系統分析 SA / 全端開發。7 年金融科技領域經驗，專長 Agile/Scrum、微服務架構 (DDD) 與跨職能團隊帶領。"
+    />
+    <title>許銘洋 Aaron Yang · PM / SA / 全端開發</title>
+
+    <!-- Open Graph / LinkedIn / LINE 分享預覽 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="許銘洋 Aaron Yang · PM / SA / 全端開發" />
+    <meta property="og:description" content="金融科技領域 7 年資歷，完整歷練程式設計、系統分析到專案管理。專注微服務架構（DDD）、Agile/Scrum 與 LLM 應用整合。" />
+    <meta property="og:locale" content="zh_TW" />
+    <!-- og:url & og:image：部署後請填入正式網址與 OG 封面圖 -->
+    <!-- <meta property="og:url" content="https://your-domain.com/" /> -->
+    <!-- <meta property="og:image" content="https://your-domain.com/og.png" /> -->
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="許銘洋 Aaron Yang · PM / SA / 全端開發" />
+    <meta name="twitter:description" content="金融科技領域 7 年資歷，完整歷練程式設計、系統分析到專案管理。" />
+
+    <!-- JSON-LD 結構化資料 (schema.org/Person) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "許銘洋",
+      "alternateName": "Aaron Yang",
+      "jobTitle": "專案經理 / 系統分析師 / 全端工程師",
+      "email": "mailto:vincent84951222@gmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/ming-yang-aaron/",
+        "https://github.com/aaronpopyoursoul"
+      ],
+      "knowsAbout": [
+        "金融科技", "專案管理", "Agile/Scrum", "微服務架構", "DDD",
+        "Vue3", ".NET", "TypeScript", "LLM", "Agentic Workflow"
+      ]
+    }
+    </script>
+    <!-- 於 paint 前套用主題，避免 FOUC（無設定時預設深色） -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored ? stored === 'dark' : true
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 平滑滾動（提示詞指定 CSS 做法） */
+html {
+  scroll-behavior: smooth;
+}
+
+/* sticky nav 高度約 4rem，section 加 scroll-margin 避免錨點捲動時被導覽列遮擋 */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* 尊重使用者減少動態偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  body {
+    @apply font-sans;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── 列印樣式（白底黑字，隱藏互動元素） ── */
+@media print {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* 強制亮色，覆蓋 dark class */
+  html, body, #app {
+    background: white !important;
+    color: #1e293b !important;
+  }
+
+  /* 隱藏不需列印的區塊 */
+  header,
+  nav,
+  [aria-label="切換為淺色模式"],
+  [aria-label="切換為深色模式"],
+  [aria-label="開啟選單"],
+  [aria-label="關閉選單"] {
+    display: none !important;
+  }
+
+  /* 移除 backdrop-blur / box-shadow / 動畫 */
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 卡片邊框改為淺灰，背景白 */
+  .dark\:bg-slate-900\/40,
+  .dark\:bg-slate-950 {
+    background: white !important;
+  }
+
+  .dark\:border-slate-800,
+  .dark\:border-slate-700 {
+    border-color: #e2e8f0 !important;
+  }
+
+  .dark\:text-white {
+    color: #0f172a !important;
+  }
+
+  .dark\:text-slate-200,
+  .dark\:text-slate-300,
+  .dark\:text-slate-400 {
+    color: #475569 !important;
+  }
+
+  /* section 分頁控制 */
+  section {
+    page-break-inside: avoid;
+    scroll-margin-top: 0;
+  }
+
+  article {
+    page-break-inside: avoid;
+  }
+
+  /* 外部連結顯示完整 URL（除站內錨點） */
+  a[href]:not([href^="#"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.7em;
+    color: #64748b;
+    word-break: break-all;
+  }
+}
+
+@layer components {
+  /* 技能標籤 */
+  .tag {
+    @apply inline-flex items-center rounded-md border px-2.5 py-1 text-sm
+           border-slate-300 bg-slate-100 text-slate-700
+           dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300;
+  }
+
+  /* 區塊標題上方的小標 */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-widest text-accent-dim dark:text-accent-soft;
+  }
+}
